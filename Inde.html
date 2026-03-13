@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herbal Heaven Creation's | Organic Soap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .serif { font-family: 'Playfair+Display', serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .soap-shadow {
+            box-shadow: 0 50px 100px -20px rgba(240, 98, 146, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-[#fff9f9] text-[#4e342e]">
+
+    <nav class="flex justify-between items-center p-8 max-w-7xl mx-auto">
+        <div class="text-2xl font-bold tracking-tighter text-[#f06292]">HERBAL HEAVEN</div>
+        <div class="space-x-8 hidden md:block">
+            <a href="#" class="hover:text-[#f06292] transition">Shop</a>
+            <a href="#" class="hover:text-[#f06292] transition">Ingredients</a>
+            <a href="#" class="hover:text-[#f06292] transition">About</a>
+        </div>
+    </nav>
+
+    <section class="relative min-h-[80vh] flex items-center overflow-hidden px-6">
+        <div class="absolute top-20 right-[-5%] w-64 h-64 bg-[#fce4ec] rounded-full blur-[80px] opacity-60"></div>
+        <div class="absolute bottom-10 left-10 w-48 h-48 bg-[#f8bbd0] rounded-full blur-[100px] opacity-40"></div>
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            
+            <div id="hero-text">
+                <span class="uppercase tracking-[0.3em] text-sm text-[#f06292] font-semibold">100% Organic & Handmade</span>
+                <h1 class="serif text-6xl md:text-7xl mt-4 leading-tight">
+                    Natural Glow <br> <span class="italic text-[#f06292]">For Your Skin</span>
+                </h1>
+                <p class="mt-6 text-gray-500 text-lg max-w-md">
+                    Hand-crafted in Pakistan, our herbal soaps combine ancient wisdom with modern skincare. No chemicals, just nature.
+                </p>
+                <div class="mt-10 flex space-x-4">
+                    <button class="bg-[#f06292] text-white px-10 py-4 rounded-full shadow-lg hover:bg-[#d81b60] transition-all transform hover:scale-105">
+                        Order Now
+                    </button>
+                    <button class="border border-[#f06292] text-[#f06292] px-10 py-4 rounded-full hover:bg-[#f06292] hover:text-white transition-all">
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center items-center">
+                <div id="soap-card" class="glass-card w-80 h-[450px] rounded-[40px] flex flex-col items-center justify-center p-8 soap-shadow relative z-10">
+                    <div class="w-44 h-28 bg-[#f8bbd0] rounded-xl mb-8 flex items-center justify-center text-white font-bold text-xs uppercase tracking-widest shadow-inner">
+                        Organic Bar
+                    </div>
+                    <h3 class="serif text-2xl text-center">Rose & Neem <br> Creation's</h3>
+                    <div class="mt-6 w-12 h-1 bg-[#f06292] rounded-full"></div>
+                    <p class="mt-4 text-sm text-gray-400">Net wt. 120g</p>
+                </div>
+                
+                <div class="absolute w-[120%] h-[120%] border border-[#fce4ec] rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. Text Entrance Animation
+        gsap.from("#hero-text > *", {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out"
+        });
+
+        // 2. Soap Floating Animation (2026 Trend)
+        gsap.to("#soap-card", {
+            y: -20,
+            rotation: 2,
+            duration: 3,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut"
+        });
+
+        // 3. Mouse Move Hover Effect (Optional Bug Fix: Performance Optimized)
+        const card = document.querySelector("#soap-card");
+        window.addEventListener("mousemove", (e) => {
+            let x = (window.innerWidth / 2 - e.pageX) / 25;
+            let y = (window.innerHeight / 2 - e.pageY) / 25;
+            gsap.to(card, { rotationY: x, rotationX: y, duration: 0.5 });
+        });
+    </script>
+</body>
+</html>
